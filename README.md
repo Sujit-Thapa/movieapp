@@ -1,50 +1,83 @@
-# Welcome to your Expo app 👋
+# Cine Ghar
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A movie browsing app built with React Native and Expo. Find films, read their details and see what people search for most.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Browse:** a home screen of popular movies from TMDB
+- **Search:** results appear as you type, with a short delay to limit API requests
+- **Trending:** the five most searched movies, counted in Appwrite
+- **Movie details:** rating, runtime, genres, overview, budget, revenue and production companies
+
+The Saved and Profile tabs are placeholders, and the play button on the details screen isn't connected yet.
+
+## Built with
+
+- React Native 0.81, Expo SDK 54 and TypeScript
+- Expo Router for file-based navigation
+- NativeWind for Tailwind CSS styling
+- [TMDB](https://www.themoviedb.org) for movie data
+- [Appwrite](https://appwrite.io) for search counts
+
+## Run it locally
+
+You need Node.js, a free TMDB account and an Appwrite Cloud project.
+
+1. Clone the repo and install its packages:
 
    ```bash
-   npm install
+   git clone https://github.com/Sujit-Thapa/movieapp.git
+   cd movieapp
+   npm ci
    ```
 
-2. Start the app
+2. Copy the example environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Fill in `.env`:
+
+   | Variable | Value |
+   | --- | --- |
+   | `EXPO_PUBLIC_MOVIE_API_KEY` | TMDB API Read Access Token |
+   | `EXPO_PUBLIC_APPWRITE_PROJECT_ID` | Appwrite project ID |
+   | `EXPO_PUBLIC_APPWRITE_DATABASE_ID` | Appwrite database ID |
+   | `EXPO_PUBLIC_APPWRITE_COLLECTION_ID` | Appwrite collection ID |
+
+   Expo includes `EXPO_PUBLIC_` values in the built app, so don't use them for private secrets.
+
+4. Start the app:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   Then open it in an iOS simulator, an Android emulator or on your phone.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Appwrite collection
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+The collection needs these attributes, and the app needs permission to read, create and update documents:
 
-## Get a fresh project
+| Attribute | Type |
+| --- | --- |
+| `searchTerm` | String |
+| `movie_id` | Integer |
+| `title` | String |
+| `count` | Integer |
+| `poster_url` | String or URL |
 
-When you're ready, run:
+## Project structure
 
-```bash
-npm run reset-project
+```text
+app/          Screens and navigation
+components/   Movie cards and search bar
+services/     TMDB and Appwrite requests, and the useFetch hook
+constants/    Icons and images
+interfaces/   TypeScript types
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Credits
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
