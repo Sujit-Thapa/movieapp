@@ -27,20 +27,25 @@ const Search = () => {
 
   // Debounced search effect
   useEffect(() => {
+    let isCurrent = true;
+
     const timeoutId = setTimeout(async () => {
       if (searchQuery.trim()) {
-        await loadMovies();
+        const results = await loadMovies();
 
-        // Call updateSearchCount only if there are results
-        if (movies?.length! > 0 && movies?.[0]) {
-          await updateSearchCount(searchQuery, movies[0]);
+        // Count the search only if it has results and is still the latest one
+        if (isCurrent && results?.[0]) {
+          await updateSearchCount(searchQuery, results[0]);
         }
       } else {
         reset();
       }
     }, 500);
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+      isCurrent = false;
+      clearTimeout(timeoutId);
+    };
   }, [searchQuery]);
 
   return (
